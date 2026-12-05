@@ -45,6 +45,8 @@ docker compose pull
 docker compose up -d
 ```
 
+This is also run daily at 09:00 (Asia/Tokyo) via `scripts/update.sh` by OpenCode automation.
+
 ## Notes
 
 - Data is persisted in the `changedetection-data` Docker volume.
