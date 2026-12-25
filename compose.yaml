@@ -16,7 +16,7 @@ services:
         condition: service_started
 
   playwright-chrome:
-    image: ghcr.io/browserless/chromium@sha256:84595421e55997bc3f89cceb3ea1e3d6fb1e75b78dd5cc8be4bf5b2402e0fda2
+    image: ghcr.io/browserless/chromium@sha256:7825e8558ea32a98bb42100646b546487c266534a64a35dbeea3411f430208af
     container_name: playwright-chrome
     hostname: playwright-chrome
     environment:
