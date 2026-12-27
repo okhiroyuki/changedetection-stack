@@ -7,5 +7,9 @@ export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
 set -eu
 cd "$(dirname "$0")/.."
 
+# Renovate の digest 更新 PR が GitHub でマージされても、ローカルの compose.yaml は
+# pull しないと変わらない。cron 実行ではローカルに誰も pull しないため、ここで更新する
+git pull --ff-only
+
 docker compose pull
 docker compose up -d
