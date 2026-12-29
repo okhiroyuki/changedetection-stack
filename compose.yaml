@@ -8,6 +8,10 @@ services:
     environment:
       - TZ=Asia/Tokyo
       - PLAYWRIGHT_DRIVER_URL=ws://playwright-chrome:3000/?stealth=1
+      # ローカルLLM（Apple FM / Ollama 等）への接続をSSRF保護がブロックするため許可する
+      - ALLOW_IANA_RESTRICTED_ADDRESSES=true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "127.0.0.1:5050:5000"
     restart: unless-stopped
